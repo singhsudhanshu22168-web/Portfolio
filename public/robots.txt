@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# Update Sitemap URL with your deployed production domain before deploying
-# Sitemap: https://your-domain.com/sitemap.xml
+Sitemap: https://sudhanshhu.vercel.app/sitemap.xml
