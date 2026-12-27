@@ -10,7 +10,7 @@
         }
       ],
       "destination": "https://sudhanshusinghh.vercel.app/$1",
-      "permanent": true
+      "statusCode": 301
     }
   ],
   "headers": [
