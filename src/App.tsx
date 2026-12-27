@@ -1,23 +1,24 @@
-import { useCallback, useEffect, useState } from "react";
+import { Suspense, lazy, useCallback, useEffect, useState } from "react";
 import { MotionConfig, motion, useScroll, useSpring } from "framer-motion";
 import { Toaster } from "sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import CommandMenu from "@/components/CommandMenu";
 import Cursor from "@/components/Cursor";
 import Dock from "@/components/Dock";
 import Loader from "@/components/Loader";
 import TopBar from "@/components/TopBar";
 import { useTheme } from "@/hooks/use-theme";
 import { initScroll, lockScroll } from "@/lib/scroll";
-import About from "@/sections/About";
-import Certifications from "@/sections/Certifications";
-import Contact from "@/sections/Contact";
-import Experience from "@/sections/Experience";
-import Footer from "@/sections/Footer";
 import Hero from "@/sections/Hero";
-import Impact from "@/sections/Impact";
-import Stack from "@/sections/Stack";
-import Work from "@/sections/Work";
+
+const Impact = lazy(() => import("@/sections/Impact"));
+const Work = lazy(() => import("@/sections/Work"));
+const Experience = lazy(() => import("@/sections/Experience"));
+const Certifications = lazy(() => import("@/sections/Certifications"));
+const Stack = lazy(() => import("@/sections/Stack"));
+const About = lazy(() => import("@/sections/About"));
+const Contact = lazy(() => import("@/sections/Contact"));
+const Footer = lazy(() => import("@/sections/Footer"));
+const CommandMenu = lazy(() => import("@/components/CommandMenu"));
 
 function ScrollProgress() {
   const { scrollYProgress } = useScroll();
@@ -48,17 +49,23 @@ export default function App() {
         <TopBar ready={ready} theme={theme} onTheme={toggle} onCommand={() => setCommand(true)} />
         <main>
           <Hero ready={ready} />
-          <Impact />
-          <Work />
-          <Experience />
-          <Certifications />
-          <Stack />
-          <About />
-          <Contact />
+          <Suspense fallback={null}>
+            <Impact />
+            <Work />
+            <Experience />
+            <Certifications />
+            <Stack />
+            <About />
+            <Contact />
+          </Suspense>
         </main>
-        <Footer />
+        <Suspense fallback={null}>
+          <Footer />
+        </Suspense>
         <Dock ready={ready} />
-        <CommandMenu open={command} setOpen={setCommand} theme={theme} onTheme={() => toggle()} />
+        <Suspense fallback={null}>
+          <CommandMenu open={command} setOpen={setCommand} theme={theme} onTheme={() => toggle()} />
+        </Suspense>
         <Toaster theme={theme} position="top-center" toastOptions={{ style: { borderRadius: 14, fontFamily: "var(--font-sans)" } }} />
       </TooltipProvider>
     </MotionConfig>

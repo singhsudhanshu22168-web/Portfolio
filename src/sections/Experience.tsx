@@ -84,6 +84,7 @@ export default function Experience() {
                         src={item.image}
                         alt={item.alt}
                         loading="lazy"
+                        decoding="async"
                         draggable={false}
                         className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
                       />

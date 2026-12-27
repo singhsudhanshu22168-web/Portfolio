@@ -47,6 +47,7 @@ function Gallery() {
               <img
                 src={item.image}
                 alt={item.alt}
+                decoding="async"
                 draggable={false}
                 className="h-full w-full object-cover object-center transition-transform duration-[1.2s] ease-out group-hover:scale-105"
               />
@@ -95,6 +96,7 @@ export default function About() {
               src={profile.portrait}
               alt="Portrait of Sudhanshu Singh"
               loading="lazy"
+              decoding="async"
               draggable={false}
               className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-[1.4s] ease-out group-hover:scale-[1.04]"
             />

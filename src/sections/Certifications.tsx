@@ -30,6 +30,8 @@ export default function Certifications() {
                   <img
                     src={cert.image}
                     alt={cert.alt}
+                    loading="lazy"
+                    decoding="async"
                     draggable={false}
                     className="max-h-full w-full rounded-xl object-contain transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                   />
