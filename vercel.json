@@ -1,18 +1,5 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "redirects": [
-    {
-      "source": "/(.*)",
-      "has": [
-        {
-          "type": "host",
-          "value": "sudhanshhu.vercel.app"
-        }
-      ],
-      "destination": "https://sudhanshusinghh.vercel.app/$1",
-      "statusCode": 301
-    }
-  ],
   "headers": [
     {
       "source": "/(.*)",
