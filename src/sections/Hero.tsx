@@ -5,6 +5,7 @@ import Logo from "@/components/Logo";
 import { ArrowDown, ArrowUpRight, GithubLogo, MapPin } from "@/components/icons";
 import { CodeAnalyzerMock, LandingPageMock, VoiceAgentMock } from "@/components/mocks";
 import { EASE, Magnetic, Marquee, Tilt, Words } from "@/components/motion";
+import { trackEvent, trackOutboundProfile } from "@/lib/analytics";
 import { profile } from "@/lib/data";
 import { logos } from "@/lib/logos";
 import { scrollToId } from "@/lib/scroll";
@@ -102,7 +103,14 @@ export default function Hero({ ready }: { ready: boolean }) {
           className="mt-9 flex flex-wrap items-center justify-center gap-3"
         >
           <Magnetic>
-            <Button size="lg" className="group h-12 rounded-full pl-6 pr-2 text-[0.95rem]" onClick={() => scrollToId("work")}>
+            <Button
+              size="lg"
+              className="group h-12 rounded-full pl-6 pr-2 text-[0.95rem]"
+              onClick={() => {
+                trackEvent("cta_click", { event_category: "engagement", cta_name: "view_my_work", location: "hero" });
+                scrollToId("work");
+              }}
+            >
               View my work
               <span className="grid size-8 place-items-center rounded-full bg-brand text-white transition-transform duration-500 group-hover:translate-y-0.5">
                 <ArrowDown size={15} weight="bold" />
@@ -111,7 +119,7 @@ export default function Hero({ ready }: { ready: boolean }) {
           </Magnetic>
           <Magnetic>
             <Button asChild size="lg" variant="outline" className="group h-12 rounded-full bg-card px-6 text-[0.95rem]">
-              <a href={profile.github} target="_blank" rel="noopener noreferrer">
+              <a href={profile.github} target="_blank" rel="noopener noreferrer" onClick={() => trackOutboundProfile("github", "hero")}>
                 <GithubLogo size={17} weight="duotone" />
                 GitHub
                 <ArrowUpRight size={14} weight="bold" className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

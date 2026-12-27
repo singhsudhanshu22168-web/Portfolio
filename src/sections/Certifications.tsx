@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { ArrowUpRight, Certificate } from "@/components/icons";
 import { Reveal, SectionHead, Spot } from "@/components/motion";
+import { trackEvent } from "@/lib/analytics";
 import { certifications, type CertificationItem } from "@/lib/data";
 
 export default function Certifications() {
@@ -22,7 +23,10 @@ export default function Certifications() {
             <Spot className="h-full overflow-hidden rounded-3xl border bg-card shadow-card">
               <button
                 type="button"
-                onClick={() => setSelected(cert)}
+                onClick={() => {
+                  trackEvent("certificate_preview_open", { event_category: "engagement", certificate_title: cert.title, issuer: cert.issuer });
+                  setSelected(cert);
+                }}
                 aria-label={`Open full preview of ${cert.title} certificate`}
                 className="group flex h-full w-full flex-col text-left"
               >

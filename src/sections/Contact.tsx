@@ -5,6 +5,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { ArrowUpRight, EnvelopeSimple, GithubLogo, LinkedinLogo, PaperPlaneTilt } from "@/components/icons";
 import { Magnetic, Reveal, Words } from "@/components/motion";
+import { trackContactInteraction, trackOutboundProfile } from "@/lib/analytics";
 import { profile } from "@/lib/data";
 
 const LINKS = [
@@ -16,6 +17,7 @@ export default function Contact() {
   const [f, setF] = useState({ name: "", email: "", msg: "" });
   const submit = (e: FormEvent) => {
     e.preventDefault();
+    trackContactInteraction("contact_form", "contact");
     const subject = encodeURIComponent(`Portfolio enquiry from ${f.name || "a visitor"}`);
     const body = encodeURIComponent(`${f.msg}\n\n${f.name}\n${f.email}`);
     window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
@@ -52,6 +54,7 @@ export default function Contact() {
               <Magnetic strength={0.12}>
                 <a
                   href={`mailto:${profile.email}`}
+                  onClick={() => trackContactInteraction("email_link", "contact")}
                   className="group inline-flex max-w-full items-center gap-3 rounded-full border border-white/15 bg-white/6 py-2 pl-5 pr-2 text-left backdrop-blur transition-colors duration-300 hover:bg-white/12"
                 >
                   <span className="truncate text-[clamp(0.9rem,2.2vw,1.18rem)] font-medium tracking-tight">{profile.email}</span>
@@ -70,6 +73,7 @@ export default function Contact() {
                       href={href}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={() => trackOutboundProfile(label.toLowerCase() as "github" | "linkedin", "contact")}
                       className="group flex h-full flex-col justify-between gap-6 rounded-2xl border border-white/12 bg-white/4 p-4 transition-colors duration-300 hover:border-white/30 hover:bg-white/8"
                     >
                       <span className="flex items-center justify-between">

@@ -7,6 +7,7 @@ import Dock from "@/components/Dock";
 import Loader from "@/components/Loader";
 import TopBar from "@/components/TopBar";
 import { useTheme } from "@/hooks/use-theme";
+import { initAnalytics, trackEvent } from "@/lib/analytics";
 import { initScroll, lockScroll } from "@/lib/scroll";
 import Hero from "@/sections/Hero";
 
@@ -33,7 +34,17 @@ export default function App() {
   const { theme, toggle } = useTheme();
 
   useEffect(() => initScroll(), []);
+  useEffect(() => initAnalytics(), []);
   useEffect(() => lockScroll(command || loading), [command, loading]);
+
+  const handleThemeToggle = useCallback(
+    (origin?: { x: number; y: number }) => {
+      const nextTheme = theme === "dark" ? "light" : "dark";
+      trackEvent("theme_toggle", { event_category: "engagement", theme: nextTheme });
+      toggle(origin);
+    },
+    [theme, toggle]
+  );
 
   const done = useCallback(() => {
     setReady(true);
@@ -46,7 +57,7 @@ export default function App() {
         {loading && <Loader onDone={done} />}
         <Cursor />
         <ScrollProgress />
-        <TopBar ready={ready} theme={theme} onTheme={toggle} onCommand={() => setCommand(true)} />
+        <TopBar ready={ready} theme={theme} onTheme={handleThemeToggle} onCommand={() => setCommand(true)} />
         <main>
           <Hero ready={ready} />
           <Suspense fallback={null}>
@@ -64,7 +75,7 @@ export default function App() {
         </Suspense>
         <Dock ready={ready} />
         <Suspense fallback={null}>
-          <CommandMenu open={command} setOpen={setCommand} theme={theme} onTheme={() => toggle()} />
+          <CommandMenu open={command} setOpen={setCommand} theme={theme} onTheme={() => handleThemeToggle()} />
         </Suspense>
         <Toaster theme={theme} position="top-center" toastOptions={{ style: { borderRadius: 14, fontFamily: "var(--font-sans)" } }} />
       </TooltipProvider>

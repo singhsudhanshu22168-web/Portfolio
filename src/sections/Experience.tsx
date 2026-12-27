@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { ArrowDown, CheckCircle } from "@/components/icons";
 import { Reveal, Spot, Words } from "@/components/motion";
+import { trackEvent } from "@/lib/analytics";
 import { eventsList, type EventItem } from "@/lib/data";
 import { scrollToId } from "@/lib/scroll";
 
@@ -30,7 +31,15 @@ export default function Experience() {
             <p className="mt-5 max-w-sm text-[0.95rem] leading-relaxed text-muted-foreground">
               Hackathons, developer meetups and student community involvement alongside my B.Tech CSE studies. Click any photo to view it larger.
             </p>
-            <Button type="button" variant="outline" className="mt-7 h-11 rounded-full bg-card px-5" onClick={() => scrollToId("certifications")}>
+            <Button
+              type="button"
+              variant="outline"
+              className="mt-7 h-11 rounded-full bg-card px-5"
+              onClick={() => {
+                trackEvent("cta_click", { event_category: "navigation", cta_name: "view_certifications", location: "events" });
+                scrollToId("certifications");
+              }}
+            >
               <ArrowDown size={16} weight="bold" />
               View certifications
             </Button>
@@ -76,7 +85,10 @@ export default function Experience() {
 
                     <button
                       type="button"
-                      onClick={() => setSelected(item)}
+                      onClick={() => {
+                        trackEvent("event_preview_open", { event_category: "engagement", event_title: item.title, category: item.category });
+                        setSelected(item);
+                      }}
                       aria-label={`Preview photo from ${item.title}`}
                       className="group relative aspect-[4/3] w-full overflow-hidden rounded-2xl border bg-muted md:aspect-square"
                     >

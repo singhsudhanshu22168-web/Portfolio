@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator, CommandShortcut } from "@/components/ui/command";
 import { ArrowUpRight, Certificate, Copy, GithubLogo, House, LinkedinLogo, Moon, PaperPlaneTilt, Rocket, Stack, Sun, Trophy, User } from "@/components/icons";
 import { profile, projects } from "@/lib/data";
+import { trackContactInteraction, trackEvent, trackOutboundProfile, trackProjectClick } from "@/lib/analytics";
 import { scrollToId, scrollTop } from "@/lib/scroll";
 import { copyEmail, openExternal, sections } from "@/lib/site";
 
@@ -34,7 +35,17 @@ export default function CommandMenu({ open, setOpen, theme, onTheme }: { open: b
           {sections.map((s) => {
             const Icon = ICONS[s.id];
             return (
-              <CommandItem key={s.id} value={`go ${s.label}`} onSelect={() => run(() => (s.id === "home" ? scrollTop() : scrollToId(s.id)))}>
+              <CommandItem
+                key={s.id}
+                value={`go ${s.label}`}
+                onSelect={() =>
+                  run(() => {
+                    trackEvent("section_navigate", { event_category: "navigation", section_id: s.id, source: "command_menu" });
+                    if (s.id === "home") scrollTop();
+                    else scrollToId(s.id);
+                  })
+                }
+              >
                 <Icon weight="duotone" />
                 {s.label}
               </CommandItem>
@@ -43,7 +54,15 @@ export default function CommandMenu({ open, setOpen, theme, onTheme }: { open: b
         </CommandGroup>
         <CommandSeparator />
         <CommandGroup heading="Actions">
-          <CommandItem value="copy email address" onSelect={() => run(() => void copyEmail())}>
+          <CommandItem
+            value="copy email address"
+            onSelect={() =>
+              run(() => {
+                trackContactInteraction("email_link", "command_menu");
+                void copyEmail();
+              })
+            }
+          >
             <Copy weight="duotone" />
             Copy email
             <CommandShortcut>{profile.email}</CommandShortcut>
@@ -55,16 +74,41 @@ export default function CommandMenu({ open, setOpen, theme, onTheme }: { open: b
         </CommandGroup>
         <CommandSeparator />
         <CommandGroup heading="Profiles & Repositories">
-          <CommandItem value="github profile repositories" onSelect={() => run(() => openExternal(profile.github))}>
+          <CommandItem
+            value="github profile repositories"
+            onSelect={() =>
+              run(() => {
+                trackOutboundProfile("github", "command_menu");
+                openExternal(profile.github);
+              })
+            }
+          >
             <GithubLogo weight="duotone" />
             GitHub
           </CommandItem>
-          <CommandItem value="linkedin profile" onSelect={() => run(() => openExternal(profile.linkedin))}>
+          <CommandItem
+            value="linkedin profile"
+            onSelect={() =>
+              run(() => {
+                trackOutboundProfile("linkedin", "command_menu");
+                openExternal(profile.linkedin);
+              })
+            }
+          >
             <LinkedinLogo weight="duotone" />
             LinkedIn
           </CommandItem>
           {projects.map((p) => (
-            <CommandItem key={p.id} value={`open ${p.title} github repository`} onSelect={() => run(() => openExternal(p.githubUrl))}>
+            <CommandItem
+              key={p.id}
+              value={`open ${p.title} github repository`}
+              onSelect={() =>
+                run(() => {
+                  trackProjectClick(p.id, p.title, "command_menu");
+                  openExternal(p.githubUrl);
+                })
+              }
+            >
               <ArrowUpRight weight="bold" />
               {p.title} (GitHub)
             </CommandItem>

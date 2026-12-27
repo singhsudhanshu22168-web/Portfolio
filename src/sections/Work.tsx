@@ -6,6 +6,7 @@ import { ArrowUpRight, GithubLogo } from "@/components/icons";
 import { CodeAnalyzerMock, LandingPageMock, VoiceAgentMock } from "@/components/mocks";
 import { SectionHead } from "@/components/motion";
 import { useMediaQuery } from "@/hooks/use-misc";
+import { trackProjectClick } from "@/lib/analytics";
 import { projects, type Project } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
@@ -37,7 +38,7 @@ function Actions({ p }: { p: Project }) {
   return (
     <div className="flex flex-wrap items-center gap-3">
       <Button asChild className="group h-10 rounded-full pl-4 pr-1.5">
-        <a href={p.githubUrl} target="_blank" rel="noopener noreferrer">
+        <a href={p.githubUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackProjectClick(p.id, p.title, "work")}>
           <GithubLogo size={15} weight="duotone" />
           GitHub Repository
           <span className="grid size-7 place-items-center rounded-full bg-brand text-white transition-transform duration-500 group-hover:rotate-45">

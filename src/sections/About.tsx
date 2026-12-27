@@ -4,6 +4,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { Certificate, GraduationCap, HandWaving, MapPin } from "@/components/icons";
 import { Reveal, Spot, Words } from "@/components/motion";
 import { useIstClock } from "@/hooks/use-misc";
+import { trackEvent } from "@/lib/analytics";
 import { education, eventGallery, profile, type GalleryItem } from "@/lib/data";
 
 function Gallery() {
@@ -39,6 +40,7 @@ function Gallery() {
               }}
               onClick={(e) => {
                 if (Math.abs(e.clientX - startX.current) < 6) {
+                  trackEvent("gallery_preview_open", { event_category: "engagement", item_title: item.title, category: item.category });
                   setSelected(item);
                 }
               }}

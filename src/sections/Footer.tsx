@@ -1,12 +1,22 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowUp } from "@/components/icons";
 import { EASE } from "@/components/motion";
 import { Mark } from "@/components/TopBar";
+import { isAnalyticsEnabled, setAnalyticsConsent, trackEvent, trackOutboundProfile, trackProjectClick } from "@/lib/analytics";
 import { profile, projects } from "@/lib/data";
 import { scrollToId, scrollTop } from "@/lib/scroll";
 import { sections } from "@/lib/site";
 
 export default function Footer() {
+  const [analyticsOn, setAnalyticsOn] = useState(() => isAnalyticsEnabled());
+
+  const toggleAnalytics = () => {
+    const next = !analyticsOn;
+    setAnalyticsConsent(next);
+    setAnalyticsOn(next);
+  };
+
   return (
     <footer className="container-x pb-28 pt-10 md:pt-16">
       <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
@@ -24,7 +34,14 @@ export default function Footer() {
           <ul className="mt-4 space-y-2 text-[0.92rem]">
             {sections.slice(1).map((s) => (
               <li key={s.id}>
-                <button type="button" onClick={() => scrollToId(s.id)} className="text-muted-foreground transition-colors hover:text-foreground">
+                <button
+                  type="button"
+                  onClick={() => {
+                    trackEvent("section_navigate", { event_category: "navigation", section_id: s.id, source: "footer" });
+                    scrollToId(s.id);
+                  }}
+                  className="text-muted-foreground transition-colors hover:text-foreground"
+                >
                   {s.label}
                 </button>
               </li>
@@ -35,11 +52,17 @@ export default function Footer() {
           <p className="eyebrow">Elsewhere</p>
           <ul className="mt-4 space-y-2 text-[0.92rem]">
             {[
-              { l: "GitHub", h: profile.github },
-              { l: "LinkedIn", h: profile.linkedin },
+              { l: "GitHub", p: "github" as const, h: profile.github },
+              { l: "LinkedIn", p: "linkedin" as const, h: profile.linkedin },
             ].map((x) => (
               <li key={x.l}>
-                <a href={x.h} target="_blank" rel="noopener noreferrer" className="text-muted-foreground transition-colors hover:text-foreground">
+                <a
+                  href={x.h}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackOutboundProfile(x.p, "footer")}
+                  className="text-muted-foreground transition-colors hover:text-foreground"
+                >
                   {x.l}
                 </a>
               </li>
@@ -51,7 +74,13 @@ export default function Footer() {
           <ul className="mt-4 space-y-2 text-[0.92rem]">
             {projects.map((p) => (
               <li key={p.id}>
-                <a href={p.githubUrl} target="_blank" rel="noopener noreferrer" className="text-muted-foreground transition-colors hover:text-foreground">
+                <a
+                  href={p.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackProjectClick(p.id, p.title, "footer")}
+                  className="text-muted-foreground transition-colors hover:text-foreground"
+                >
                   {p.title}
                 </a>
               </li>
@@ -77,7 +106,17 @@ export default function Footer() {
       </p>
 
       <div className="mt-8 flex flex-col gap-4 border-t pt-6 text-[0.8rem] text-muted-foreground md:flex-row md:items-center md:justify-between">
-        <p>© 2026 {profile.name}. All rights reserved.</p>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <p>© 2026 {profile.name}. All rights reserved.</p>
+          <button
+            type="button"
+            onClick={toggleAnalytics}
+            aria-pressed={analyticsOn}
+            className="underline decoration-border underline-offset-4 transition-colors hover:text-foreground"
+          >
+            Analytics: {analyticsOn ? "On" : "Off"}
+          </button>
+        </div>
         <button type="button" onClick={scrollTop} className="group flex items-center gap-2 self-start font-medium text-foreground md:self-auto">
           Back to top
           <span className="grid size-8 place-items-center rounded-full border transition-colors duration-300 group-hover:border-foreground group-hover:bg-primary group-hover:text-primary-foreground">

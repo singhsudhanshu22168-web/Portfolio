@@ -4,6 +4,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import Logo from "@/components/Logo";
 import { Code } from "@/components/icons";
 import { EASE, Reveal, SectionHead } from "@/components/motion";
+import { trackEvent } from "@/lib/analytics";
 import { skillGroups } from "@/lib/data";
 import { logos } from "@/lib/logos";
 
@@ -19,7 +20,7 @@ export default function Stack() {
         />
 
         <Reveal className="mt-12 md:mt-16">
-          <Tabs defaultValue={skillGroups[0].name}>
+          <Tabs defaultValue={skillGroups[0].name} onValueChange={(tab) => trackEvent("skill_tab_select", { event_category: "engagement", tab_name: tab })}>
             <div className="-mx-5 overflow-x-auto px-5 pb-1 [scrollbar-width:none]">
               <TabsList className="h-auto rounded-full p-1">
                 {skillGroups.map((g) => (

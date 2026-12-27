@@ -5,6 +5,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { ArrowUpRight, MagnifyingGlass, Moon, Sun } from "@/components/icons";
 import { EASE } from "@/components/motion";
 import { useIstClock } from "@/hooks/use-misc";
+import { trackOutboundProfile } from "@/lib/analytics";
 import { profile } from "@/lib/data";
 import { scrollTop } from "@/lib/scroll";
 import { cn } from "@/lib/utils";
@@ -76,7 +77,7 @@ export default function TopBar({ ready, theme, onTheme, onCommand }: { ready: bo
             <TooltipContent>{theme === "dark" ? "Light theme" : "Dark theme"}</TooltipContent>
           </Tooltip>
           <Button asChild size="sm" className="hidden h-9 rounded-full px-4 sm:inline-flex">
-            <a href={profile.github} target="_blank" rel="noopener noreferrer">
+            <a href={profile.github} target="_blank" rel="noopener noreferrer" onClick={() => trackOutboundProfile("github", "topbar")}>
               GitHub
               <ArrowUpRight size={15} weight="bold" />
             </a>

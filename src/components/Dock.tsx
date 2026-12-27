@@ -4,6 +4,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { Certificate, House, PaperPlaneTilt, Rocket, Stack, Trophy, User } from "@/components/icons";
 import { EASE } from "@/components/motion";
 import { useActiveSection, useMediaQuery } from "@/hooks/use-misc";
+import { trackEvent } from "@/lib/analytics";
 import { scrollToId, scrollTop } from "@/lib/scroll";
 import { sectionIds, sections } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -28,7 +29,11 @@ function Item({ id, label, active, mouseX, magnify }: { id: keyof typeof ICONS; 
           type="button"
           aria-label={label}
           aria-current={active ? "true" : undefined}
-          onClick={() => (id === "home" ? scrollTop() : scrollToId(id))}
+          onClick={() => {
+            trackEvent("section_navigate", { event_category: "navigation", section_id: id, source: "dock" });
+            if (id === "home") scrollTop();
+            else scrollToId(id);
+          }}
           style={magnify ? { width: size, height: size } : { width: BASE, height: BASE }}
           whileTap={{ scale: 0.9 }}
           className={cn(
