@@ -6,7 +6,7 @@ export const profile = {
   location: "Lucknow, India",
   linkedin: "https://www.linkedin.com/in/sudhanshu-singh-4a1a62337/",
   github: "https://github.com/singhsudhanshu22168-web",
-  portrait: "/images/sudhanshu-singh-portrait.jpg",
+  portrait: "/images/sudhanshu-singh-portrait.jpg?v=2",
 };
 
 export const highlights = [
