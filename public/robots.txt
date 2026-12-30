@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
+Allow: /images/
+
+User-agent: Googlebot-Image
+Allow: /
 
 Sitemap: https://sudhanshhu.vercel.app/sitemap.xml

@@ -9,8 +9,8 @@ import { trackContactInteraction, trackOutboundProfile } from "@/lib/analytics";
 import { profile } from "@/lib/data";
 
 const LINKS = [
-  { label: "LinkedIn", text: "in/sudhanshu-singh-4a1a62337", href: profile.linkedin, Icon: LinkedinLogo },
-  { label: "GitHub", text: "singhsudhanshu22168-web", href: profile.github, Icon: GithubLogo },
+  { label: "LinkedIn", text: "in/sudhanshu-singh-developer", href: profile.linkedin, Icon: LinkedinLogo },
+  { label: "GitHub", text: "sudhanshu-singh-developer", href: profile.github, Icon: GithubLogo },
 ];
 
 export default function Contact() {

@@ -4,9 +4,9 @@ export const profile = {
   email: "singhsudhanshu22168@gmail.com",
   educationSummary: "B.Tech CSE · R.R. Institute of Modern Technology, AKTU",
   location: "Lucknow, India",
-  linkedin: "https://www.linkedin.com/in/sudhanshu-singh-4a1a62337/",
-  github: "https://github.com/singhsudhanshu22168-web",
-  portrait: "/images/sudhanshu-singh-portrait.jpg?v=2",
+  linkedin: "https://www.linkedin.com/in/sudhanshu-singh-developer/",
+  github: "https://github.com/sudhanshu-singh-developer",
+  portrait: "/images/sudhanshu-singh-frontend-developer.jpg",
 };
 
 export const highlights = [

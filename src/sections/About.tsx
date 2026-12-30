@@ -96,7 +96,7 @@ export default function About() {
           <div className="group relative h-full min-h-[26rem] overflow-hidden rounded-3xl bg-black">
             <img
               src={profile.portrait}
-              alt="Portrait of Sudhanshu Singh"
+              alt="Sudhanshu Singh — Frontend Developer and B.Tech CSE Student"
               loading="lazy"
               decoding="async"
               draggable={false}
